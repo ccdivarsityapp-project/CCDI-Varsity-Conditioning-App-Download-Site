@@ -69,8 +69,9 @@ The badge disappears on its own; the download link doesn't change.
 2. **Releases → Draft a new release**, new tag (`v2.1.0`, …), title the version number.
    Tick **Set as a pre-release** if it's still being tested.
 3. Attach the APK and publish.
-4. In `index.html`, update `fallbackTag`, `fallbackVersion` and `fallbackSizeMB` to match.
-   (Optional: they're only used if GitHub's API can't be reached.)
+4. In `index.html`, update `fallbackTag`, `fallbackVersion`, `fallbackSizeMB`, `fallbackDate`
+   and `fallbackSha256` to match. (Optional: they're only used if GitHub's API can't be
+   reached.) Get the SHA-256 with `certutil -hashfile CCDI-Conditioning-App.apk SHA256`.
 
 The site picks up the newest release automatically, whether or not it's a pre-release.
 
@@ -80,7 +81,25 @@ instead, with no new APK needed.
 
 ---
 
+## Screenshots
+
+Put phone screenshots (portrait PNG or JPG) in the `screenshots` folder and list them in the
+`screenshots` setting near the top of `index.html`:
+
+```js
+screenshots: [
+  { src: "screenshots/login.png", caption: "Sign in" },
+  { src: "screenshots/athlete-home.png", caption: "Athlete home" },
+],
+```
+
+The first two also appear in phone frames at the top of the page. With an empty list, the
+Screenshots section is hidden and the top shows the app icon instead.
+
+---
+
 ## Notes
+- The QR code (`assets/qr.svg`) opens this site's address. Regenerate it if the address changes.
 - The page warns iPhone visitors that the app is Android only.
 - If the GitHub API can't be reached (limit: 60 requests/hour per visitor), the page shows the
   fallback version and size from the settings block at the top of `index.html`. The button
