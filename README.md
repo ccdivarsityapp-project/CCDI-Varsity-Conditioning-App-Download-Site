@@ -39,9 +39,9 @@ folder **/ (root)**, then **Save**.
 
 ### 4. Upload the APK as a release
 1. On the repo page, click **Releases → Create a new release**.
-2. **Choose a tag** → type `v1.0.0` → **Create new tag**.
-3. Release title: `1.0.0` (the site shows this as the version).
-4. Drag in **`release/CCDI-Varsity.apk`** from this folder (the Prototype v2 build,
+2. **Choose a tag** → type `v2.0.0` → **Create new tag**.
+3. Release title: `2.0.0` (the site shows this as the version).
+4. Drag in **`release/CCDI-Varsity.apk`** from this folder (it's the Prototype v2 APK,
    already renamed). Wait for the upload to finish.
 5. Click **Publish release**.
 
@@ -53,19 +53,13 @@ The version, size and date under the button come from the release.
 ## Shipping an update
 
 1. Build the new APK and rename it to **`CCDI-Varsity.apk`** (same name every time).
-2. **Releases → Draft a new release**, new tag (`v1.1.0`, …), title the version number.
+2. **Releases → Draft a new release**, new tag (`v2.1.0`, …), title the version number.
 3. Attach the APK and publish.
 
 The site picks up the newest release automatically.
 
-Always raise `android.versionCode` in the app's `app.json` for each build, or Android
-won't install it over the old version.
-
-**About version numbers:** the public release is called **1.0.0**, but the app was built as
-`2.0.0` (Prototype v2; the earlier build was only a test). The app never shows its version on
-screen, so users won't see the difference. Don't change `version` in `app.json` back to 1.x:
-over-the-air updates are matched to that number (`runtimeVersion: appVersion`), so phones with
-this build would stop getting fixes. Raise it the next time you need a new APK anyway. Small JS-only fixes can go out through EAS Update
+Bump `version` and `android.versionCode` in the app's `app.json` for each build, or Android
+won't install it over the old version. Small JS-only fixes can go out through EAS Update
 instead, with no new APK needed.
 
 ---
