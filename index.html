@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCDI Varsity Conditioning App — Download</title>
+  <meta name="description" content="Download the CCDI Varsity Conditioning App for Android. One app for athletes, coaches and admins." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:title" content="CCDI Varsity Conditioning App" />
+  <meta property="og:description" content="Download the Android app for athletes, coaches and admins." />
+  <meta property="og:image" content="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --card-alt: #16213E;
+      --border: #334155;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --accent: #22D3EE;
+      --red: #EF4444;
+      --orange: #F97316;
+      --success: #34D399;
+      --warning: #FBBF24;
+      --text: #FFFFFF;
+      --text-2: #94A3B8;
+      --text-3: #CBD5E1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(37, 99, 235, 0.28), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(239, 68, 68, 0.16), transparent 60%);
+      background-repeat: no-repeat;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 20px 40px; text-align: center; }
+    .app-icon {
+      width: 128px; height: 128px; border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .eyebrow {
+      margin-top: 24px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.15; margin-top: 8px; font-weight: 800; }
+    .tagline { color: var(--text-2); font-size: 17px; margin: 12px auto 0; max-width: 520px; }
+
+    .download-card {
+      margin: 32px auto 0; max-width: 460px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px;
+    }
+    .btn-download {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; padding: 18px 24px;
+      background: var(--primary); color: #fff; text-decoration: none;
+      font-size: 18px; font-weight: 700; border-radius: 14px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-download:hover { background: var(--primary-hover); }
+    .btn-download:active { transform: scale(0.98); }
+    .btn-download svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .meta {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+      margin-top: 14px; font-size: 14px; color: var(--text-2);
+    }
+    .meta strong { color: var(--text-3); font-weight: 600; }
+    .note-android {
+      margin-top: 14px; font-size: 13px; color: var(--text-2);
+    }
+    .ios-warning {
+      display: none;
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--warning); font-size: 14px; text-align: left;
+    }
+    .ios-warning.show { display: block; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; font-weight: 750; text-align: center; }
+    .section-sub { color: var(--text-2); text-align: center; margin-top: 6px; }
+
+    .roles {
+      display: grid; gap: 16px; margin-top: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .role {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; position: relative; overflow: hidden;
+    }
+    .role::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--role-color);
+    }
+    .role-head { display: flex; align-items: center; gap: 12px; }
+    .role-badge {
+      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--role-color) 18%, transparent);
+      color: var(--role-color);
+    }
+    .role-badge svg { width: 22px; height: 22px; }
+    .role h3 { font-size: 18px; }
+    .role ul { list-style: none; margin-top: 14px; }
+    .role li {
+      color: var(--text-3); font-size: 15px; padding: 5px 0 5px 22px; position: relative;
+    }
+    .role li::before {
+      content: ""; position: absolute; left: 4px; top: 13px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--role-color);
+    }
+    .role.athlete { --role-color: var(--orange); }
+    .role.coach { --role-color: var(--accent); }
+    .role.admin { --role-color: var(--red); }
+
+    .steps { counter-reset: step; margin: 28px auto 0; max-width: 640px; display: grid; gap: 12px; }
+    .step {
+      counter-increment: step;
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .step::before {
+      content: counter(step);
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 15px;
+    }
+    .step b { display: block; font-size: 16px; }
+    .step span { color: var(--text-2); font-size: 15px; }
+
+    details {
+      max-width: 640px; margin: 12px auto 0;
+      background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0 18px;
+    }
+    details + details { margin-top: 10px; }
+    summary {
+      cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 22px; color: var(--text-2); line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--text-3); padding-bottom: 16px; font-size: 15px; }
+
+    footer {
+      border-top: 1px solid var(--border); margin-top: 24px;
+      padding: 28px 0 40px; text-align: center; color: var(--text-2); font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    =====================================================================
+    SETTINGS — edit these when you set up GitHub (see README.md).
+    The download button always points at the newest GitHub Release, so
+    to ship an update you only upload a new release; this file stays the same.
+    =====================================================================
+  -->
+  <script>
+    window.SITE_CONFIG = {
+      githubUser: "ccdivarsityapp-project",
+      githubRepo: "ccdivarsityapp-project.github.io",
+      apkFileName: "CCDI-Varsity.apk",
+      // Shown until the live release info loads (or if GitHub can't be reached).
+      fallbackVersion: "2.0.0",
+      fallbackSizeMB: 146,
+    };
+  </script>
+
+  <header class="hero wrap">
+    <img class="app-icon" src="assets/icon.png" alt="CCDI Varsity app icon" width="128" height="128" />
+    <p class="eyebrow">CCDI Varsity</p>
+    <h1>Conditioning App</h1>
+    <p class="tagline">Fitness testing, conditioning programs and progress tracking for the varsity team. One app for athletes, coaches and admins.</p>
+
+    <div class="download-card">
+      <a id="download-btn" class="btn-download" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
+        </svg>
+        Download for Android
+      </a>
+      <div class="meta">
+        <span>Version <strong id="meta-version">—</strong></span>
+        <span>Size <strong id="meta-size">—</strong></span>
+        <span id="meta-date-wrap" hidden>Updated <strong id="meta-date"></strong></span>
+      </div>
+      <p class="note-android">Requires Android. Open this page on your phone to install.</p>
+      <div id="ios-warning" class="ios-warning">
+        This app is Android only for now. It can't be installed on iPhone or iPad.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="roles-title">
+      <h2 id="roles-title">Everyone downloads the same app</h2>
+      <p class="section-sub">Sign in with your account and the app opens the right dashboard for your role.</p>
+
+      <div class="roles">
+        <article class="role athlete">
+          <div class="role-head">
+            <div class="role-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m4 17 3-1 2-4"/><path d="m15 21-1-6-3-2 1-5 4 3h3"/><path d="M8 8l4 0"/></svg>
+            </div>
+            <h3>Athletes</h3>
+          </div>
+          <ul>
+            <li>Take the guided Fitness Test, with timers and a GPS-tracked run</li>
+            <li>Get your conditioning status and a program built for you</li>
+            <li>Check in and train on your team's conditioning days</li>
+            <li>Track your results against pass marks and targets</li>
+            <li>Sign in quickly with fingerprint or face unlock</li>
+          </ul>
+        </article>
+
+        <article class="role coach">
+          <div class="role-head">
+            <div class="role-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2Z"/><path d="M10 2h4v3h-4z"/><path d="m10 13 2 2 3-4"/></svg>
+            </div>
+            <h3>Coaches</h3>
+          </div>
+          <ul>
+            <li>Monitor your team's conditioning status</li>
+            <li>Review test results and flag invalid ones</li>
+            <li>Set conditioning days and approve excuses</li>
+            <li>Follow each athlete's progress and print PDF reports</li>
+          </ul>
+        </article>
+
+        <article class="role admin">
+          <div class="role-head">
+            <div class="role-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Admins</h3>
+          </div>
+          <ul>
+            <li>Manage coach accounts</li>
+            <li>Create and manage teams</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="install-title">
+      <h2 id="install-title">How to install</h2>
+      <p class="section-sub">The app isn't on the Play Store, so Android asks for permission the first time.</p>
+
+      <div class="steps">
+        <div class="step"><div><b>Tap “Download for Android”</b><span>If Chrome warns that the file might be harmful, tap <em>Download anyway</em>.</span></div></div>
+        <div class="step"><div><b>Open the downloaded file</b><span>Tap the notification, or find <em>CCDI-Varsity.apk</em> in your Downloads.</span></div></div>
+        <div class="step"><div><b>Allow installs from this source</b><span>If asked, go to <em>Settings</em> and turn on <em>Allow from this source</em> for Chrome (or your file manager), then go back.</span></div></div>
+        <div class="step"><div><b>Tap Install, then Open</b><span>If Play Protect shows a warning, tap <em>More details → Install anyway</em>.</span></div></div>
+        <div class="step"><div><b>Sign in or sign up</b><span>Athletes can create an account in the app. Coaches and admins sign in with the account they were given. The app opens your role's dashboard automatically.</span></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>How do I update to a new version?</summary>
+        <p>Small fixes download inside the app by themselves. For a bigger update, come back to this page and download again. Installing the new file over the old one keeps your account and data, so there's no need to uninstall first.</p>
+      </details>
+      <details>
+        <summary>It says “App not installed”.</summary>
+        <p>Check that your phone has enough free space (about 400 MB). If it still fails, uninstall the old version of the app and install again.</p>
+      </details>
+      <details>
+        <summary>Why does my phone say the app might be unsafe?</summary>
+        <p>Android shows this for any app installed from outside the Play Store. The file comes straight from the CCDI Varsity project.</p>
+      </details>
+      <details>
+        <summary>I don't have an account.</summary>
+        <p>Athletes: tap <em>Sign up</em> on the login screen and verify your email. Coaches: ask the team admin for an account.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    CCDI Varsity Conditioning App · Capstone Project
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG;
+      var repo = cfg.githubUser + "/" + cfg.githubRepo;
+      var btn = document.getElementById("download-btn");
+
+      // Always the newest release; GitHub redirects this to the actual file.
+      btn.href = "https://github.com/" + repo + "/releases/latest/download/" + cfg.apkFileName;
+
+      function setMeta(version, sizeMB, date) {
+        document.getElementById("meta-version").textContent = version;
+        document.getElementById("meta-size").textContent = Math.round(sizeMB) + " MB";
+        if (date) {
+          document.getElementById("meta-date").textContent = date.toLocaleDateString(undefined, {
+            day: "numeric", month: "short", year: "numeric"
+          });
+          document.getElementById("meta-date-wrap").hidden = false;
+        }
+      }
+      setMeta(cfg.fallbackVersion, cfg.fallbackSizeMB, null);
+
+      // Pull the live version, size and date from the latest GitHub Release.
+      fetch("https://api.github.com/repos/" + repo + "/releases/latest")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (rel) {
+          var asset = (rel.assets || []).filter(function (a) { return a.name === cfg.apkFileName; })[0];
+          if (!asset) return;
+          setMeta(rel.name || rel.tag_name, asset.size / (1024 * 1024), new Date(rel.published_at));
+        })
+        .catch(function () { /* keep fallback values */ });
+
+      // iPhone/iPad can't install APKs.
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+        document.getElementById("ios-warning").classList.add("show");
+      }
+    })();
+  </script>
+</body>
+</html>
