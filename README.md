@@ -11,6 +11,7 @@ One app for athletes, coaches and admins.
 
 - **Guided Fitness Test**, with built-in timers and a GPS-tracked Cooper run
 - **Programs built for you** from your test results, on your team's conditioning days
+- **Phone reminders** for training days and retests
 - **Progress tracking** against pass marks and targets
 - **Team monitoring** for coaches, with printable PDF reports
 - **Quick sign-in** with fingerprint or face unlock
@@ -28,10 +29,10 @@ The app isn't on the Play Store, so Android may show a warning. Tap **More detai
 
 | | |
 |---|---|
-| Version | **2.0.0** (pre-release) |
+| Version | **2.1.0** (pre-release) |
 | Requires | Android 7.0 or later |
-| Size | 146 MB |
-| SHA-256 | `4b0563aeab1393c708aadabb2c2d83b0c64230bb907adb326ced21d9016f9878` |
+| Size | 147 MB |
+| SHA-256 | `8e215eee4b4e8321ba1fbb686de4b197f4bc053d6d8a4192d690ebbc0c3cf8c6` |
 
 All versions are listed under [Releases](../../releases).
 
