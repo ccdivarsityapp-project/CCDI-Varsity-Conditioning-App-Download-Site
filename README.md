@@ -1,106 +1,139 @@
-# CCDI Varsity — APK download site
+# CCDI Varsity Conditioning App: Download Site
 
-A one-page site where athletes, coaches and admins download the Android app.
-Hosted free on **GitHub Pages**, so there's no domain to buy:
+The public download page for the **CCDI Varsity Conditioning App**, the Android app for
+athletes, coaches and admins of the CCDI varsity program.
 
-**https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/**
+**Live site: https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/**
 
-This is a separate **public** repo, so the app's source code repo stays private.
-The APK (~146 MB) is too big to keep in the repo (GitHub's limit is 100 MB per file),
-so it goes in a **GitHub Release** instead (limit 2 GB per file). The download button always
-points at the newest release, so updating the app never requires editing the website.
+![Preview of the download site](docs/preview.jpg)
 
 ---
 
-## One-time setup
+## How it works
 
-Signed in to GitHub as **ccdivarsityapp-project**:
+| Part | Where it lives |
+|---|---|
+| The web page | This repo, served free by **GitHub Pages** from the `main` branch (no domain needed) |
+| The APK | Attached to a **GitHub Release** in this repo ([Releases](../../releases)) |
+| The app's source code | A separate private repo |
 
-### 1. Create the repo
-1. Click **+ → New repository**.
-2. Name it **`CCDI-Varsity-Conditioning-App-Download-Site`**. Set it to **Public**.
-   Leave "Add a README" **unchecked**. (Done.)
-3. Click **Create repository**.
+- The APK (~146 MB) is too big to commit to the repo (GitHub's limit is 100 MB per file), so it's
+  attached to a release, where the limit is 2 GB.
+- The page asks GitHub's API for the **newest published release that has an APK**, pre-releases
+  included. The download button, version, size, date, channel (Pre-release / Stable) and SHA-256
+  all come from that release. **Publishing a new release is enough to update the site; no code
+  change is needed.**
+- If the API can't be reached (limit: 60 requests per hour per visitor), the page falls back to the
+  values in the settings block at the top of `index.html`, and the button still works.
+- iPhone and iPad visitors see a notice that the app is Android only.
 
-### 2. Upload the website files
-Either push this folder with git (it's already a git repo with one commit):
+## Current release
 
-```
-git remote add origin https://github.com/ccdivarsityapp-project/CCDI-Varsity-Conditioning-App-Download-Site.git
-git push -u origin main
-```
-
-or, on the repo page, click **uploading an existing file** and drag in `index.html`,
-`README.md`, `.gitignore` and the `assets` folder. **Don't upload the `release` folder.**
-
-### 3. Check GitHub Pages is on
-Go to **Settings → Pages**. Source should be **Deploy from a branch**, branch **main**,
-folder **/ (root)**, then **Save**.
-
-### 4. Upload the APK as a release
-1. On the repo page, click **Releases → Create a new release**.
-2. **Choose a tag** → type `v2.0.0` → **Create new tag**.
-3. Release title: `2.0.0` (the site shows this as the version).
-4. Drag in **`release/CCDI-Conditioning-App.apk`** from this folder (the Prototype v2 APK,
-   already renamed). Wait for the upload to finish.
-5. Tick **Set as a pre-release** (the app hasn't been through the final defense yet).
-6. Click **Publish release**.
-
-Open https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/ (it can take a few minutes the first time).
-The version, size and date under the button come from the release, and a yellow
-**Pre-release** badge shows while the release is marked as one.
+| | |
+|---|---|
+| Version | **2.0.0** (tag `v2.0.0`), the Prototype v2 build |
+| Channel | **Pre-release** until the final defense |
+| File | `CCDI-Conditioning-App.apk` · 145.5 MB |
+| Requires | Android 7.0 or later (SDK 24) |
+| Package | `com.ccdi.varsityapp` (versionCode 3) |
+| SHA-256 | `4b0563aeab1393c708aadabb2c2d83b0c64230bb907adb326ced21d9016f9878` |
 
 ---
+
+## Publishing a new version
+
+1. **Build the APK.** In the app's `app.json`, raise `android.versionCode` (and `version` if it's a
+   new app version), or Android won't install it over the old one. Small JavaScript-only fixes can
+   go out through EAS Update instead, with no new APK.
+2. **Rename the APK** to `CCDI-Conditioning-App.apk`.
+3. **Releases → Draft a new release.**
+   - Tag: the version with a `v`, e.g. `v2.1.0` → **Create new tag**
+   - Title: the version, e.g. `2.1.0` (the site shows this as the version)
+   - Drop the APK in the **"Attach binaries"** box, *not* the release notes box, and wait for
+     the upload to finish
+   - Optionally, write a few lines about what changed
+   - Choose **Pre-release** if it's still being tested
+4. **Publish release.** The site updates on its own.
+5. *(Optional)* Update the fallback values in `index.html` (see below) so they match the new release.
 
 ## After the final defense
 
-1. **Releases** → the `2.0.0` release → **Edit** (pencil icon).
-2. Untick **Set as a pre-release**, tick **Set as the latest release**, then **Update release**.
-3. In `index.html`, change `fallbackPrerelease: true` to `false` (only used if GitHub's API
-   can't be reached).
+1. **Releases** → the release → **Edit** (pencil icon).
+2. Under **Release label**, choose **None** instead of Pre-release. If a **Set as the latest
+   release** option is shown, tick it. Then click **Update release**.
+3. In `index.html`, change `fallbackPrerelease: true` to `false`.
 
-The badge disappears on its own; the download link doesn't change.
-
----
-
-## Shipping an update
-
-1. Build the new APK and rename it to **`CCDI-Conditioning-App.apk`** (same name every time).
-2. **Releases → Draft a new release**, new tag (`v2.1.0`, …), title the version number.
-   Tick **Set as a pre-release** if it's still being tested.
-3. Attach the APK and publish.
-4. In `index.html`, update `fallbackTag`, `fallbackVersion`, `fallbackSizeMB`, `fallbackDate`
-   and `fallbackSha256` to match. (Optional: they're only used if GitHub's API can't be
-   reached.) Get the SHA-256 with `certutil -hashfile CCDI-Conditioning-App.apk SHA256`.
-
-The site picks up the newest release automatically, whether or not it's a pre-release.
-
-Bump `version` and `android.versionCode` in the app's `app.json` for each build, or Android
-won't install it over the old version. Small JS-only fixes can go out through EAS Update
-instead, with no new APK needed.
+The Pre-release badges disappear and the channel shows **Stable**. The download link doesn't change.
 
 ---
 
-## Screenshots
+## Editing the page
 
-Put phone screenshots (portrait PNG or JPG) in the `screenshots` folder and list them in the
-`screenshots` setting near the top of `index.html`:
+Everything is in a single `index.html` with no build step. Edit it, commit to `main`, and
+GitHub Pages republishes in about a minute.
+
+### Settings
+
+At the top of `index.html`:
+
+| Setting | What it's for |
+|---|---|
+| `githubUser`, `githubRepo` | Where to look for releases |
+| `apkFileName` | Expected APK name (any `.apk` in the release is accepted as a fallback) |
+| `minAndroid` | Minimum Android version shown on the page |
+| `fallbackTag`, `fallbackVersion`, `fallbackSizeMB`, `fallbackDate`, `fallbackPrerelease`, `fallbackSha256` | Used only if GitHub's API can't be reached |
+| `screenshots` | App screenshots shown in phone frames |
+
+To get an APK's SHA-256 on Windows:
+
+```
+certutil -hashfile CCDI-Conditioning-App.apk SHA256
+```
+
+### Screenshots
+
+Put portrait phone screenshots in `screenshots/`, **cropped below the phone's status bar**
+(clock, notifications and battery), about 720 px wide. Then list them in order:
 
 ```js
 screenshots: [
-  { src: "screenshots/login.png", caption: "Sign in" },
-  { src: "screenshots/athlete-home.png", caption: "Athlete home" },
+  { src: "screenshots/fitness-test.jpg", caption: "Guided fitness tests" },
+  { src: "screenshots/menu.jpg", caption: "Everything one tap away" },
+  { src: "screenshots/dashboard.jpg", caption: "Your team at a glance" },
 ],
 ```
 
-The first two also appear in phone frames at the top of the page. With an empty list, the
-Screenshots section is hidden and the top shows the app icon instead.
+The first one is the front phone at the top of the page, and the second is the tilted one behind
+it. All of them appear in the **Screenshots** section. With an empty list, that section is hidden
+and the top of the page shows the app icon instead.
+
+### QR code
+
+`assets/qr.svg` encodes the live site's address and is shown to desktop visitors. If the address
+ever changes, regenerate it:
+
+```
+pip install segno
+python -c "import segno; segno.make('NEW-SITE-URL', error='m').save('assets/qr.svg', scale=1, border=0, dark='#0F172A', light=None, xmldecl=False)"
+```
+
+Then replace the `width`/`height` attributes on the `<svg>` tag with a `viewBox` so it scales.
 
 ---
 
-## Notes
-- The QR code (`assets/qr.svg`) opens this site's address. Regenerate it if the address changes.
-- The page warns iPhone visitors that the app is Android only.
-- If the GitHub API can't be reached (limit: 60 requests/hour per visitor), the page shows the
-  fallback version and size from the settings block at the top of `index.html`. The button
-  still works.
+## Repo layout
+
+```
+index.html        the whole site: markup, styles, settings and script
+assets/           app icon, favicon, QR code
+screenshots/      app screenshots used on the page
+docs/preview.jpg  the preview image in this README
+.gitignore        keeps release/ and *.apk out of the repo
+```
+
+APK files are never committed. The local `release/` folder is only a staging spot before
+uploading to a GitHub Release.
+
+---
+
+CCDI Varsity Conditioning App · Capstone Project
