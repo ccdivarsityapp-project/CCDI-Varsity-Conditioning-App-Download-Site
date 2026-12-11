@@ -3,7 +3,7 @@
 A one-page site where athletes, coaches and admins download the Android app.
 Hosted free on **GitHub Pages**, so there's no domain to buy:
 
-**https://ccdivarsityapp-project.github.io/**
+**https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/**
 
 This is a separate **public** repo, so the app's source code repo stays private.
 The APK (~146 MB) is too big to keep in the repo (GitHub's limit is 100 MB per file),
@@ -18,15 +18,15 @@ Signed in to GitHub as **ccdivarsityapp-project**:
 
 ### 1. Create the repo
 1. Click **+ → New repository**.
-2. Name it exactly **`ccdivarsityapp-project.github.io`**. Set it to **Public**.
-   Leave "Add a README" **unchecked**.
+2. Name it **`CCDI-Varsity-Conditioning-App-Download-Site`**. Set it to **Public**.
+   Leave "Add a README" **unchecked**. (Done.)
 3. Click **Create repository**.
 
 ### 2. Upload the website files
 Either push this folder with git (it's already a git repo with one commit):
 
 ```
-git remote add origin https://github.com/ccdivarsityapp-project/ccdivarsityapp-project.github.io.git
+git remote add origin https://github.com/ccdivarsityapp-project/CCDI-Varsity-Conditioning-App-Download-Site.git
 git push -u origin main
 ```
 
@@ -35,7 +35,7 @@ or, on the repo page, click **uploading an existing file** and drag in `index.ht
 
 ### 3. Check GitHub Pages is on
 Go to **Settings → Pages**. Source should be **Deploy from a branch**, branch **main**,
-folder **/ (root)**. Because of the repo's name, GitHub usually turns this on by itself.
+folder **/ (root)**, then **Save**.
 
 ### 4. Upload the APK as a release
 1. On the repo page, click **Releases → Create a new release**.
@@ -45,7 +45,7 @@ folder **/ (root)**. Because of the repo's name, GitHub usually turns this on by
    already renamed). Wait for the upload to finish.
 5. Click **Publish release**.
 
-Open https://ccdivarsityapp-project.github.io/ (it can take a few minutes the first time).
+Open https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/ (it can take a few minutes the first time).
 The version, size and date under the button come from the release.
 
 ---
