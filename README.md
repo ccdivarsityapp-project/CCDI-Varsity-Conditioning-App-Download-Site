@@ -43,10 +43,23 @@ folder **/ (root)**, then **Save**.
 3. Release title: `2.0.0` (the site shows this as the version).
 4. Drag in **`release/CCDI-Varsity.apk`** from this folder (it's the Prototype v2 APK,
    already renamed). Wait for the upload to finish.
-5. Click **Publish release**.
+5. Tick **Set as a pre-release** (the app hasn't been through the final defense yet).
+6. Click **Publish release**.
 
 Open https://ccdivarsityapp-project.github.io/CCDI-Varsity-Conditioning-App-Download-Site/ (it can take a few minutes the first time).
-The version, size and date under the button come from the release.
+The version, size and date under the button come from the release, and a yellow
+**Pre-release** badge shows while the release is marked as one.
+
+---
+
+## After the final defense
+
+1. **Releases** → the `2.0.0` release → **Edit** (pencil icon).
+2. Untick **Set as a pre-release**, tick **Set as the latest release**, then **Update release**.
+3. In `index.html`, change `fallbackPrerelease: true` to `false` (only used if GitHub's API
+   can't be reached).
+
+The badge disappears on its own; the download link doesn't change.
 
 ---
 
@@ -54,9 +67,12 @@ The version, size and date under the button come from the release.
 
 1. Build the new APK and rename it to **`CCDI-Varsity.apk`** (same name every time).
 2. **Releases → Draft a new release**, new tag (`v2.1.0`, …), title the version number.
+   Tick **Set as a pre-release** if it's still being tested.
 3. Attach the APK and publish.
+4. In `index.html`, update `fallbackTag`, `fallbackVersion` and `fallbackSizeMB` to match.
+   (Optional: they're only used if GitHub's API can't be reached.)
 
-The site picks up the newest release automatically.
+The site picks up the newest release automatically, whether or not it's a pre-release.
 
 Bump `version` and `android.versionCode` in the app's `app.json` for each build, or Android
 won't install it over the old version. Small JS-only fixes can go out through EAS Update

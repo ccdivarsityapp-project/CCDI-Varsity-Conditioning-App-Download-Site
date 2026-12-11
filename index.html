@@ -63,6 +63,15 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       padding: 24px;
     }
+    .prerelease { margin-bottom: 18px; }
+    .prerelease[hidden] { display: none; }
+    .badge-pre {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--warning); background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .prerelease p { margin-top: 8px; font-size: 14px; color: var(--text-2); }
     .btn-download {
       display: flex; align-items: center; justify-content: center; gap: 12px;
       width: 100%; padding: 18px 24px;
@@ -167,8 +176,9 @@
   <!--
     =====================================================================
     SETTINGS — edit these when you set up GitHub (see README.md).
-    The download button always points at the newest GitHub Release, so
-    to ship an update you only upload a new release; this file stays the same.
+    The download button points at the newest GitHub Release (pre-releases
+    included), so to ship an update you only upload a new release; this
+    file stays the same.
     =====================================================================
   -->
   <script>
@@ -176,9 +186,12 @@
       githubUser: "ccdivarsityapp-project",
       githubRepo: "CCDI-Varsity-Conditioning-App-Download-Site",
       apkFileName: "CCDI-Varsity.apk",
-      // Shown until the live release info loads (or if GitHub can't be reached).
+      // Used until the live release info loads (or if GitHub can't be reached).
+      // Keep fallbackTag pointing at a release that exists.
+      fallbackTag: "v2.0.0",
       fallbackVersion: "2.0.0",
       fallbackSizeMB: 146,
+      fallbackPrerelease: true,
     };
   </script>
 
@@ -189,6 +202,10 @@
     <p class="tagline">Fitness testing, conditioning programs and progress tracking for the varsity team. One app for athletes, coaches and admins.</p>
 
     <div class="download-card">
+      <div id="prerelease" class="prerelease" hidden>
+        <span class="badge-pre">Pre-release</span>
+        <p>This version is still being tested and may change before the official release.</p>
+      </div>
       <a id="download-btn" class="btn-download" href="#" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
@@ -303,8 +320,14 @@
       var repo = cfg.githubUser + "/" + cfg.githubRepo;
       var btn = document.getElementById("download-btn");
 
-      // Always the newest release; GitHub redirects this to the actual file.
-      btn.href = "https://github.com/" + repo + "/releases/latest/download/" + cfg.apkFileName;
+      // Start with a known release so the button works even if the API call fails.
+      // (GitHub's /releases/latest link skips pre-releases, so it isn't used here.)
+      btn.href = "https://github.com/" + repo + "/releases/download/" + cfg.fallbackTag + "/" + cfg.apkFileName;
+
+      function setPrerelease(isPre) {
+        document.getElementById("prerelease").hidden = !isPre;
+      }
+      setPrerelease(cfg.fallbackPrerelease);
 
       function setMeta(version, sizeMB, date) {
         document.getElementById("meta-version").textContent = version;
@@ -318,13 +341,24 @@
       }
       setMeta(cfg.fallbackVersion, cfg.fallbackSizeMB, null);
 
-      // Pull the live version, size and date from the latest GitHub Release.
-      fetch("https://api.github.com/repos/" + repo + "/releases/latest")
+      // Find the newest published release (pre-releases included) that has the APK,
+      // and take the download link, version, size and date from it.
+      fetch("https://api.github.com/repos/" + repo + "/releases?per_page=20")
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function (rel) {
-          var asset = (rel.assets || []).filter(function (a) { return a.name === cfg.apkFileName; })[0];
-          if (!asset) return;
-          setMeta(rel.name || rel.tag_name, asset.size / (1024 * 1024), new Date(rel.published_at));
+        .then(function (releases) {
+          var found = null;
+          releases
+            .filter(function (rel) { return !rel.draft && rel.published_at; })
+            .sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); })
+            .some(function (rel) {
+              var asset = (rel.assets || []).filter(function (a) { return a.name === cfg.apkFileName; })[0];
+              if (asset) found = { rel: rel, asset: asset };
+              return !!asset;
+            });
+          if (!found) return;
+          btn.href = found.asset.browser_download_url;
+          setMeta(found.rel.name || found.rel.tag_name, found.asset.size / (1024 * 1024), new Date(found.rel.published_at));
+          setPrerelease(found.rel.prerelease);
         })
         .catch(function () { /* keep fallback values */ });
 
