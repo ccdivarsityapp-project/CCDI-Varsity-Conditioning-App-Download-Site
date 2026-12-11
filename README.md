@@ -41,7 +41,7 @@ folder **/ (root)**, then **Save**.
 1. On the repo page, click **Releases → Create a new release**.
 2. **Choose a tag** → type `v2.0.0` → **Create new tag**.
 3. Release title: `2.0.0` (the site shows this as the version).
-4. Drag in **`release/CCDI-Varsity.apk`** from this folder (it's the Prototype v2 APK,
+4. Drag in **`release/CCDI-Conditioning-App.apk`** from this folder (the Prototype v2 APK,
    already renamed). Wait for the upload to finish.
 5. Tick **Set as a pre-release** (the app hasn't been through the final defense yet).
 6. Click **Publish release**.
@@ -65,7 +65,7 @@ The badge disappears on its own; the download link doesn't change.
 
 ## Shipping an update
 
-1. Build the new APK and rename it to **`CCDI-Varsity.apk`** (same name every time).
+1. Build the new APK and rename it to **`CCDI-Conditioning-App.apk`** (same name every time).
 2. **Releases → Draft a new release**, new tag (`v2.1.0`, …), title the version number.
    Tick **Set as a pre-release** if it's still being tested.
 3. Attach the APK and publish.

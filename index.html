@@ -185,7 +185,7 @@
     window.SITE_CONFIG = {
       githubUser: "ccdivarsityapp-project",
       githubRepo: "CCDI-Varsity-Conditioning-App-Download-Site",
-      apkFileName: "CCDI-Varsity.apk",
+      apkFileName: "CCDI-Conditioning-App.apk",
       // Used until the live release info loads (or if GitHub can't be reached).
       // Keep fallbackTag pointing at a release that exists.
       fallbackTag: "v2.0.0",
@@ -282,7 +282,7 @@
 
       <div class="steps">
         <div class="step"><div><b>Tap “Download for Android”</b><span>If Chrome warns that the file might be harmful, tap <em>Download anyway</em>.</span></div></div>
-        <div class="step"><div><b>Open the downloaded file</b><span>Tap the notification, or find <em>CCDI-Varsity.apk</em> in your Downloads.</span></div></div>
+        <div class="step"><div><b>Open the downloaded file</b><span>Tap the notification, or find <em>CCDI-Conditioning-App.apk</em> in your Downloads.</span></div></div>
         <div class="step"><div><b>Allow installs from this source</b><span>If asked, go to <em>Settings</em> and turn on <em>Allow from this source</em> for Chrome (or your file manager), then go back.</span></div></div>
         <div class="step"><div><b>Tap Install, then Open</b><span>If Play Protect shows a warning, tap <em>More details → Install anyway</em>.</span></div></div>
         <div class="step"><div><b>Sign in or sign up</b><span>Athletes can create an account in the app. Coaches and admins sign in with the account they were given. The app opens your role's dashboard automatically.</span></div></div>
@@ -351,7 +351,10 @@
             .filter(function (rel) { return !rel.draft && rel.published_at; })
             .sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); })
             .some(function (rel) {
-              var asset = (rel.assets || []).filter(function (a) { return a.name === cfg.apkFileName; })[0];
+              var assets = rel.assets || [];
+              // Prefer the expected name, but accept any APK in the release.
+              var asset = assets.filter(function (a) { return a.name === cfg.apkFileName; })[0] ||
+                          assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0];
               if (asset) found = { rel: rel, asset: asset };
               return !!asset;
             });
